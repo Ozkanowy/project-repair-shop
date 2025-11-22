@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Repair Ticket</title>
+    <style>
+      body{font-family:Arial,Helvetica,sans-serif;padding:24px;color:#111}
+      .ticket{max-width:720px;margin:0 auto;border:1px solid #222;padding:18px}
+      h2{text-align:center}
+      .row{display:flex;justify-content:space-between;margin:6px 0}
+      .signature{margin-top:36px}
+      @media print{button{display:none}} 
+    </style>
+  </head>
+  <body>
+    <div class="ticket" id="ticket">
+      <h2>Repair Ticket</h2>
+      <div id="meta"></div>
+      <hr />
+      <div id="customer"></div>
+      <hr />
+      <div id="device"></div>
+      <hr />
+      <div id="repair"></div>
+      <hr />
+      <div class="row"><div>Date: <span id="date"></span></div><div>Job ID: <strong id="jobId"></strong></div></div>
+      <div class="signature">
+        <div>Clerk signature: __________________________</div>
+        <div style="margin-top:12px">Customer signature: ________________________</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:12px"><button id="doPrint">Print</button></div>
+    <script>
+      async function load() {
+        const params = new URLSearchParams(location.search);
+        const id = params.get('jobId');
+        if (!id) return document.body.innerHTML = '<p>No jobId provided.</p>';
+        const res = await fetch('/api/jobs/' + encodeURIComponent(id));
+        const job = await res.json();
+        document.getElementById('jobId').textContent = job.jobId;
+        document.getElementById('date').textContent = new Date(job.createdAt).toLocaleString();
+        document.getElementById('customer').innerHTML = `<h3>Customer</h3><div>${job.customerName || job.customerId}</div>`;
+        document.getElementById('device').innerHTML = `<h3>Device</h3><div>${job.device.brand} ${job.device.model} (${job.device.type})</div><div>Serial: ${job.device.serial || ''}</div><div>Condition: ${job.device.condition || ''}</div>`;
+        const parts = (job.repair.parts||[]).map(p => `<div>${p.name} — $${Number(p.cost).toFixed(2)}</div>`).join('') || '<div>No parts</div>';
+        document.getElementById('repair').innerHTML = `<h3>Repair</h3><div>Technician: ${job.repair.technician || ''}</div>${parts}<div>Labor: $${Number(job.repair.laborCost||0).toFixed(2)}</div><div><strong>Total: $${Number(job.totalCost||0).toFixed(2)}</strong></div><div>Warranty: ${job.repair.warrantyDays || 0} days</div>`;
+      }
+      document.getElementById('doPrint').addEventListener('click',()=>window.print());
+      load();
+    </script>
+  </body>
+</html>

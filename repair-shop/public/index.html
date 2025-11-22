@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Repair Shop Automation</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Repair Shop Automation</h1>
+    </header>
+    <main>
+      <section class="panel" id="left">
+        <h2>New Customer</h2>
+        <form id="customerForm">
+          <label>Full name<input name="fullName" required /></label>
+          <label>Phone<input name="phone" required /></label>
+          <label>Email<input name="email" /></label>
+          <label>Address<input name="address" /></label>
+          <div class="row"><button type="submit">Add Customer</button></div>
+        </form>
+
+        <h2>New Repair Job</h2>
+        <form id="jobForm">
+          <label>Customer<select id="customerSelect"></select></label>
+          <fieldset>
+            <legend>Device Info</legend>
+            <label>Type<select name="deviceType"><option>Phone</option><option>Laptop</option><option>Tablet</option><option>Console</option></select></label>
+            <label>Brand<input name="brand" required /></label>
+            <label>Model<input name="model" required /></label>
+            <label>Serial / IMEI<input name="serial" /></label>
+            <label>Reported Issue<textarea name="reportedIssue"></textarea></label>
+            <label>Condition<textarea name="condition"></textarea></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Repair Details</legend>
+            <label>Technician<input name="technician" /></label>
+            <label>Labor Cost<input name="laborCost" type="number" step="0.01" value="0" /></label>
+            <label>Parts (name:cost, one per line)<textarea name="parts" placeholder="Screen:45.00\nBattery:15.00"></textarea></label>
+            <label>Final Result<select name="result"><option>Successful</option><option>Not Successful</option></select></label>
+            <label>Delivery Date<input name="deliveryDate" type="date" /></label>
+            <label>Warranty (days)<input name="warranty" type="number" value="0" /></label>
+          </fieldset>
+
+          <div class="row">
+            <button type="submit">Create Job</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" id="right">
+        <h2>Search / Jobs</h2>
+        <div class="searchRow">
+          <input id="q" placeholder="Search jobs... (job ID, brand, model, customer)" />
+          <button id="searchBtn">Search</button>
+        </div>
+        <div id="jobsList"></div>
+        <div id="jobDetail"></div>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
